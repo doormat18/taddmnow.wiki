@@ -11,5 +11,6 @@ For more details about all the properties installed with Identification and Reco
 
 [https://docs.servicenow.com/bundle/geneva-it-service-management/page/product/configuration_management/reference/r_PropsIWIdenAndReconcil.html](https://docs.servicenow.com/bundle/geneva-it-service-management/page/product/configuration_management/reference/r_PropsIWIdenAndReconcil.html)
 
-
+## Detecting duplicates
+Occasionally, TADDM CS/Server duplicates make it in to ServiceNow. One way to detect this situation is when the GUID field of a record in ServiceNow changes during a particular run. If you run the CS/Server data source and transform twice in row and you see updates being made during the second run, it could be the GUID value that is changing.
 
