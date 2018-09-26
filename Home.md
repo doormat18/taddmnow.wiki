@@ -1,5 +1,5 @@
 # TADDM Now
-This project is created for integration between IBM TADDM discovery and ServiceNow CMDB.
+This project is created for integration between IBM TADDM discovery and ServiceNow CMDB. As of September 2018, this project was developed on Jakarta version of ServiceNow.
 
 ## ESX identification
 For VMware ESX CS/Servers, the default identification engine uses "ESX Server Rule" for identification. This rule simply uses correlation_id because ServiceNow discovery sets this value to some unique value (possibly the UUID). TADDM Now uses the TADDM GUID for the correlation_id value. If TADDM Now is the only data source setting this field, then the integration will work fine and updates will occur as expected. However, if ServiceNow discovery (or another data source) is changing this value to something else, duplicates will be introduced. In this case, consider disabling the identification rule or enhancing it.
@@ -11,6 +11,10 @@ For more details about all the properties installed with Identification and Reco
 
 [https://docs.servicenow.com/bundle/geneva-it-service-management/page/product/configuration_management/reference/r_PropsIWIdenAndReconcil.html](https://docs.servicenow.com/bundle/geneva-it-service-management/page/product/configuration_management/reference/r_PropsIWIdenAndReconcil.html)
 
-## Detecting duplicates
-Occasionally, TADDM CS/Server duplicates make it in to ServiceNow. One way to detect this situation is when the GUID field of a record in ServiceNow changes during a particular run. If you run the CS/Server data source and transform twice in row and you see updates being made during the second run, it could be the GUID value that is changing.
+## CI identification duplicates
+There could be a situation where the ServiceNow CI Identification process will attempt to merge two Server CIs from TADDM into one Server CI in ServiceNow. There is special code in the CS/Server transform map to catch this and prevent the second update that would change the GUID. In the log, you will see a message such as:
+
+TADDM import CI: ServerName (<ServerGUID>) will not have a record in the CMDB due to mismatched source/target guids: <SourceGUID>/<TargetGUID>
+
+In this case, the first CI in to the CMDB wins (<TargetGUID> in the example above). If the situation causing the duplicates are resolved in TADDM this may cause the desired GUID to change in TADDM. In this case, the GUID in the CMDB must be changed manually to match TADDM and this will allow the data in CMDB to be updated.
 
