@@ -17,7 +17,7 @@ This project is created for integration between IBM TADDM discovery and ServiceN
     * [MID Server Installation](https://docs.servicenow.com/bundle/london-servicenow-platform/page/product/mid-server/concept/c_MIDServerInstallation.html)
     * If TADDM DB is DB2, configure MID Server for DB2 connection
 * Edit TADDM CompSys data source values to match your environment
-    * Test Load 20 Records, resolve any issues
+    * Test Load 20 Records, resolve any issues in the data source values
 * Load all records
 * Run TADDM CompSys transform map
 
